@@ -29,7 +29,7 @@ GitHub Actions runs the same checks on every push and blocks open P1 and P2 find
 ## Progress
 
 - [x] Attack the app and detect it
-- [ ] Prioritise the findings
+- [x] Prioritise the findings
 - [ ] Fix the weaknesses
 - [ ] Write my own detection rule
 - [ ] Write an incident report

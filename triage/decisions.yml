@@ -9,3 +9,11 @@
 # B104:
 #   accept_until: 2027-03-01
 #   reason: Must listen on all addresses inside the container; the port is published on localhost only.
+
+B608:
+  severity: critical
+  reason: Proven. I logged in as bob without his password.
+
+CVE-2024-34064:
+  severity: medium
+  reason: The app has no templates and never uses xmlattr.
