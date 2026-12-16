@@ -1,0 +1,11 @@
+id: R04
+title: One address is probing for hidden pages
+severity: low
+attack: T1595 Active Scanning
+match_any:
+  - status: 404
+group_by: ip
+count: 10
+within_seconds: 60
+false_positives: A broken link on your own site, or a search engine.
+first_check: Did any probe get an answer other than 404?

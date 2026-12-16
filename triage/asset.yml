@@ -1,0 +1,5 @@
+# What are we protecting? This changes the priority of every finding.
+name: orders-app
+owner: Omar
+internet_facing: true     # pretend it is public: that is the case worth practising
+sensitive_data: true      # customer orders

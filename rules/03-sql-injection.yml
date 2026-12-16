@@ -1,0 +1,12 @@
+id: R03
+title: SQL injection pattern in user input
+severity: high
+attack: T1190 Exploit Public-Facing Application
+match_any:
+  - query|regex: "('|%27)\\s*(or|and|union|--|;)"
+  - user|regex: "('|%27)\\s*(or|and|union|--|;)"
+group_by: ip
+count: 1
+within_seconds: 60
+false_positives: Rare names or searches with a quote followed by "or"/"and".
+first_check: Was the response 200? If so, treat it as a possible data leak.

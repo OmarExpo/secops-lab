@@ -1,0 +1,11 @@
+# Your decisions after looking at a finding. The scanner gives a rule; you give the judgement.
+#
+# Change a severity:
+# CVE-2024-34064:
+#   severity: medium
+#   reason: We never pass user input as attribute names to xmlattr.
+#
+# Accept a risk, always with a reason and an end date:
+# B104:
+#   accept_until: 2027-03-01
+#   reason: Must listen on all addresses inside the container; the port is published on localhost only.

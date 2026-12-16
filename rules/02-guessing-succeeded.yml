@@ -1,0 +1,13 @@
+id: R02
+title: Successful login after many failures
+severity: high
+attack: T1078 Valid Accounts
+match_any:
+  - event: login_failed
+then:
+  event: login_ok
+group_by: ip
+count: 5
+within_seconds: 300
+false_positives: A user who finally remembered the password.
+first_check: What did the account do after the login?

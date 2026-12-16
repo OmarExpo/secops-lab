@@ -1,0 +1,37 @@
+name: security
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # weekly: new CVEs appear even when the code does not change
+
+permissions:
+  contents: read           # least privilege: this job never needs to write
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a commit, not a tag. A tag can be moved to malicious code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1        # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97    # v7.0.0
+        with:
+          python-version: "3.13"
+      - run: make setup
+      - name: Test the tools
+        run: make test-tools
+      - name: Scan, triage and gate
+        run: make gate
+      - name: Security tests
+        if: always()
+        run: make test-security
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        with:
+          name: security-evidence
+          path: reports/
