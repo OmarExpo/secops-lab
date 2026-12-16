@@ -30,6 +30,7 @@
   "524c596646": {
     "due": "2026-12-23",
     "first_seen": "2026-12-16",
+    "fixed_on": "2026-12-16",
     "id": "524c596646",
     "overdue": false,
     "priority": "P1",
@@ -37,7 +38,7 @@
     "rule": "B608",
     "severity": "critical",
     "source": "bandit",
-    "status": "open",
+    "status": "fixed",
     "title": "Possible SQL injection vector through string-based query construction",
     "where": "app/app.py:97"
   },
@@ -100,6 +101,7 @@
   "9363a2dca9": {
     "due": "2026-12-23",
     "first_seen": "2026-12-16",
+    "fixed_on": "2026-12-16",
     "id": "9363a2dca9",
     "overdue": false,
     "priority": "P1",
@@ -107,7 +109,7 @@
     "rule": "B608",
     "severity": "critical",
     "source": "bandit",
-    "status": "open",
+    "status": "fixed",
     "title": "Possible SQL injection vector through string-based query construction",
     "where": "app/app.py:112"
   },
@@ -179,6 +181,6 @@
     "source": "bandit",
     "status": "open",
     "title": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code",
-    "where": "app/app.py:128"
+    "where": "app/app.py:131"
   }
 }

@@ -94,7 +94,8 @@ def login():
     password = request.form.get("password", "")
     g.user = name
     row = db().execute(
-        f"SELECT name FROM users WHERE name = '{name}' AND password = '{password}'"
+        #f"SELECT name FROM users WHERE name = '{name}' AND password = '{password}'"
+        "SELECT name FROM users WHERE name = ? AND password = ?", (name, password)
     ).fetchone()
     if row is None:
         g.event = "login_failed"
@@ -109,7 +110,9 @@ def search_orders():
     user = current_user()
     text = request.args.get("q", "")
     rows = db().execute(
-        f"SELECT id, owner, item FROM orders WHERE owner = '{user}' AND item LIKE '%{text}%'"
+        #f"SELECT id, owner, item FROM orders WHERE owner = '{user}' AND item LIKE '%{text}%'"
+        "SELECT id, owner, item FROM orders WHERE owner = ? AND item LIKE ?",
+        (user, f"%{text}%"),
     ).fetchall()
     return jsonify([dict(r) for r in rows])
 
